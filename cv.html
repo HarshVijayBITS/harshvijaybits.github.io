@@ -148,7 +148,7 @@
             <span class="absolute -left-[7px] top-2 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-gray-50" aria-hidden="true"></span>
             <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
               <h3 class="text-xl font-semibold text-gray-800">Senior Investment Analyst</h3>
-              <span class="shrink-0 text-sm font-medium text-gray-500">Jun 2026 - Present</span>
+              <span class="shrink-0 text-sm font-medium text-gray-500">Jun 2026 - Present<span data-since="2026-06"></span></span>
             </div>
             <p class="text-blue-600 font-medium">Pavestone VC</p>
             <ul class="mt-4 space-y-2 text-gray-600">
@@ -405,5 +405,20 @@
         </p>
       </div>
     </footer>
+    <script>
+      // Live month count for current roles, counted like LinkedIn
+      document.querySelectorAll("[data-since]").forEach(function (el) {
+        var start = el.getAttribute("data-since").split("-");
+        var now = new Date();
+        var months = (now.getFullYear() - Number(start[0])) * 12 + (now.getMonth() + 1 - Number(start[1])) + 1;
+        if (months < 1) return;
+        var years = Math.floor(months / 12);
+        var rest = months % 12;
+        var parts = [];
+        if (years > 0) parts.push(years + (years === 1 ? " yr" : " yrs"));
+        if (rest > 0) parts.push(rest + (rest === 1 ? " mo" : " mos"));
+        el.textContent = " (" + parts.join(" ") + ")";
+      });
+    </script>
   </body>
 </html>
